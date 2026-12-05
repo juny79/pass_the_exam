@@ -338,8 +338,14 @@ export default function Home() {
         </div>
       </header>
 
-      {/* 메인 컨텐츠 */}
-      <main className="flex-1 max-w-5xl w-full mx-auto p-6 md:p-8 space-y-8">
+      {/* 메인 컨텐츠 (마인드맵 뷰에서는 와이드 전폭 레이아웃 활용) */}
+      <main
+        className={`flex-1 w-full mx-auto transition-all duration-300 ${
+          activeTab === 'SUBJECTS' && subjectsViewMode === 'MINDMAP'
+            ? 'max-w-[1720px] px-4 sm:px-6 lg:px-8 py-5 space-y-5'
+            : 'max-w-6xl p-6 md:p-8 space-y-8'
+        }`}
+      >
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-4 text-slate-400">
             <RefreshCw className="w-8 h-8 animate-spin text-indigo-500" />

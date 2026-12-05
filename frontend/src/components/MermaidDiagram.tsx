@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import mermaid from 'mermaid';
 import { Maximize2, ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react';
 
@@ -118,12 +119,14 @@ export default function MermaidDiagram({ chart, title }: MermaidDiagramProps) {
         </button>
       </div>
 
-      {/* 다이어그램 고해상도 확대 모달 */}
-      {isModalOpen && (
-        <div
-          onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-        >
+      {/* 다이어그램 고해상도 확대 모달 (document.body 포털 렌더링으로 전체화면 보장) */}
+      {isModalOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            onClick={() => setIsModalOpen(false)}
+            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-6xl max-h-[90vh] bg-slate-950 border border-slate-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
@@ -192,7 +195,8 @@ export default function MermaidDiagram({ chart, title }: MermaidDiagramProps) {
               />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
